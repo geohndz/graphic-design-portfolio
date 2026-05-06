@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://graphic-design-portfolio.local/schemas/project.schema.json",
+  "title": "Portfolio project",
+  "description": "Metadata for one project. Drop this file as project.json inside public/projects/<slug>/ alongside thumbnail + numbered gallery images.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "order": {
+      "type": "integer",
+      "description": "Sort order on the mat / lists (lower first). Optional."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "year": { "type": "integer" },
+    "category": {
+      "type": "string",
+      "enum": ["branding", "editorial", "digital", "packaging", "illustration"],
+      "description": "Must match an id in lib/projects.ts categories"
+    },
+    "thumbnail": {
+      "type": "string",
+      "description": "Filename of the cutout/thumbnail image in this folder (e.g. thumbnail.png)",
+      "default": "thumbnail.png"
+    },
+    "cutoutSize": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["w", "h"],
+      "properties": {
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "description": "Optional manual override. If omitted, sync script reads thumbnail image dimensions automatically."
+    },
+    "defaultPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "rotate"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "rotate": { "type": "number" }
+      }
+    },
+    "caseStudy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "tools", "intro", "sections"],
+      "properties": {
+        "role": { "type": "string" },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "intro": { "type": "string" },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["body"],
+            "properties": {
+              "heading": { "type": "string" },
+              "body": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": ["title", "year", "category", "defaultPosition", "caseStudy"]
+}

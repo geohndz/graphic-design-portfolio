@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schemas/project.schema.json",
+  "order": 3,
+  "title": "Shanghai City Guide",
+  "year": 2026,
+  "category": "editorial",
+  "thumbnail": "thumbnail.png",
+  "cutoutSize": { "w": 250, "h": 320 },
+  "defaultPosition": { "x": 80, "y": 200, "rotate": -5 },
+  "caseStudy": {
+    "role": "Editorial Designer",
+    "tools": ["InDesign", "Photoshop"],
+    "intro": "A large-format editorial publication exploring Shanghai through history, architecture, culture, festivals, and food. The project combines bilingual typography, structured grid systems, and high-contrast imagery to capture the city’s tension between tradition and rapid modernization.",
+    "sections": [
+      {
+        "heading": "Concept",
+        "body": "The publication was built around the theme ‘Where Past Meets Future,’ using Shanghai’s layered identity as the foundation for the editorial direction. Each chapter explores a different aspect of the city while reinforcing the contrast between historic preservation and contemporary urban growth."
+      },
+      {
+        "heading": "Editorial System",
+        "body": "A modular grid system was developed to support long-form storytelling across multiple chapters while maintaining visual consistency. Bilingual typography, oversized chapter numerals, and recurring vocabulary spreads create rhythm and navigation throughout the publication."
+      },
+      {
+        "heading": "Visual Language",
+        "body": "The visual identity combines monochromatic overlays, archival textures, and architectural photography inspired by contemporary travel editorials and museum publications. Red and cyan chapter palettes were used to distinguish sections while reinforcing the publication’s themes of contrast and duality."
+      },
+      {
+        "heading": "Typography & Layout",
+        "body": "The layouts balance dense informational content with large-scale imagery and negative space to create a reading experience that feels immersive rather than overwhelming. Hierarchy was established through bold condensed headlines, vertical Chinese typography, and asymmetrical compositions inspired by urban density."
+      },
+      {
+        "heading": "Research & Storytelling",
+        "body": "The guide was designed to function as both an informational publication and a visual narrative. Topics including architecture, cultural traditions, festivals, and food culture were organized into thematic chapters that reflect the rhythm, movement, and evolving identity of Shanghai."
+      }
+    ]
+  }
+}

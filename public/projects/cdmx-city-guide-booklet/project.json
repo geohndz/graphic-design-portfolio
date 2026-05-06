@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schemas/project.schema.json",
+  "order": 2,
+  "title": "CDMX: A City of Layers",
+  "year": 2026,
+  "category": "editorial",
+  "thumbnail": "thumbnail.png",
+  "cutoutSize": { "w": 240, "h": 300 },
+  "defaultPosition": { "x": 320, "y": -120, "rotate": 3 },
+  "caseStudy": {
+    "role": "Editorial Designer",
+    "tools": ["InDesign", "Photoshop"],
+    "intro": "A multi-page editorial publication exploring the layered identity of Mexico City through bold typography, duotone imagery, and high-contrast visual storytelling. The project reimagines the traditional city guide as an expressive design system rooted in architecture, culture, and urban intensity.",
+    "sections": [
+      {
+        "heading": "Concept",
+        "body": "The publication was built around the idea of “Layers” — reflecting how Mexico City exists simultaneously as an ancient civilization, modern metropolis, and cultural epicenter. The editorial direction focused on translating this collision of history and futurism into a graphic visual language."
+      },
+      {
+        "heading": "Visual Identity",
+        "body": "The visual system uses a restricted palette of volcanic red, emerald green, black, and white to create a striking duotone aesthetic inspired by vintage Mexican print culture and protest graphics. High-contrast architectural imagery reinforces the monumental scale and density of the city."
+      },
+      {
+        "heading": "Typography & Layout",
+        "body": "Expressive condensed typography and asymmetrical editorial grids were used to create rhythm across spreads while maintaining readability. Large-scale headlines, layered compositions, and varied pacing allow the publication to shift between informational content and immersive visual storytelling."
+      },
+      {
+        "heading": "Editorial Direction",
+        "body": "The project moves away from conventional tourism-focused design and instead frames CDMX through atmosphere, texture, and cultural energy. References to historic Mexican posters, street graphics, and contemporary editorial design helped shape a publication that feels both archival and modern."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schemas/project.schema.json",
+  "order": 10,
+  "title": "Formula 1 Poster Series",
+  "year": 2026,
+  "category": "branding",
+  "thumbnail": "thumbnail.png",
+  "defaultPosition": { "x": -380, "y": -160, "rotate": -4 },
+  "caseStudy": {
+    "role": "Visual Designer",
+    "tools": ["Photoshop"],
+    "intro": "A conceptual Formula 1 poster series celebrating three drivers through bold monochromatic compositions and layered race imagery. Each poster translates the identity of its team into a distinct visual atmosphere, combining editorial sports graphics with cinematic portraiture.",
+    "sections": [
+      {
+        "heading": "Concept",
+        "body": "The series explores how color, composition, and repetition can communicate the personality of both driver and constructor. Ferrari’s aggressive reds, Mercedes’ cool cyan tones, and McLaren’s vibrant papaya palette each shape the emotional tone of their respective poster."
+      },
+      {
+        "heading": "Composition",
+        "body": "Every layout was built around a layered hierarchy of portraits, racing helmets, and vehicle details to create depth and momentum. Large-scale driver imagery establishes presence while smaller foreground elements ground each composition with a more human and editorial feel."
+      },
+      {
+        "heading": "Visual System",
+        "body": "A consistent graphic framework ties the series together through shared typography, race-number headers, signatures, and subtle track-inspired background lines. The system allows each poster to feel unified while still adapting to the identity of each team."
+      },
+      {
+        "heading": "Presentation",
+        "body": "The posters were designed as large-format environmental pieces intended for urban placements and motorsport-inspired campaigns. Motion blur photography and oversized framing were used in mockups to emphasize speed, scale, and the atmosphere surrounding Formula 1 culture."
+      }
+    ]
+  }
+}
