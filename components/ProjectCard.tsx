@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import type { Project } from "@/lib/projects";
-import { findCategory } from "@/lib/projects";
-import { PlaceholderCutout } from "./PlaceholderCutout";
+import { ProjectMark } from "./ProjectMark";
 import type { CardPosition } from "@/lib/useCardLayout";
 
 type Props = {
@@ -31,8 +29,6 @@ export function ProjectCard({
   const y = useMotionValue(position.y);
   const dragExceededThreshold = useRef(false);
   const [isHovered, setIsHovered] = useState(false);
-  const category = findCategory(project.category);
-  const Icon = category?.icon;
   const href = `/projects/${project.slug}`;
 
   useEffect(() => {
@@ -116,42 +112,7 @@ export function ProjectCard({
           onHoverChange?.(false);
         }}
       >
-        <div
-          className="flex flex-col items-center"
-          style={{ width: project.cutoutSize.w }}
-        >
-          <div
-            className="relative"
-            style={{ width: project.cutoutSize.w, height: project.cutoutSize.h }}
-          >
-            {project.cutout ? (
-              <Image
-                src={project.cutout}
-                alt={project.title}
-                width={project.cutoutSize.w}
-                height={project.cutoutSize.h}
-                priority={false}
-                draggable={false}
-                className="cutout-shadow object-contain"
-              />
-            ) : (
-              <PlaceholderCutout
-                width={project.cutoutSize.w}
-                height={project.cutoutSize.h}
-                label={project.title}
-              />
-            )}
-          </div>
-
-          <div className="-mt-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-medium text-zinc-800 shadow-[var(--shadow-pill)] backdrop-blur">
-            {Icon ? (
-              <span className="grid h-5 w-5 place-items-center rounded-full bg-zinc-100 text-zinc-700">
-                <Icon size={12} />
-              </span>
-            ) : null}
-            <span className="whitespace-nowrap">{project.title}</span>
-          </div>
-        </div>
+        <ProjectMark project={project} />
       </Link>
     </motion.div>
   );

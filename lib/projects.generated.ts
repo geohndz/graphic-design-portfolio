@@ -501,7 +501,7 @@ export const projectsFromFolders: Project[] = [
       "rotate": -5
     },
     "caseStudy": {
-      "role": "Editorial Designer",
+      "role": "Creative Director",
       "tools": [
         "InDesign",
         "Photoshop"
@@ -539,7 +539,7 @@ export const projectsFromFolders: Project[] = [
     "cutout": "/projects/formula-1-poster-series/thumbnail.png",
     "cutoutSize": {
       "w": 260,
-      "h": 172
+      "h": 157
     },
     "gallery": [
       "/projects/formula-1-poster-series/1.png",

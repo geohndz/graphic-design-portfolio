@@ -27,14 +27,16 @@ export type Category = {
   id: string;
   label: string;
   icon: CarbonIcon;
+  /** Hex fill accent (e.g. `#ea580c`) for chips, filters, and icons. */
+  accent: string;
 };
 
 export const categories: Category[] = [
-  { id: "branding", label: "Branding", icon: Layers as CarbonIcon },
-  { id: "editorial", label: "Editorial", icon: Book as CarbonIcon },
-  { id: "digital", label: "Digital", icon: Application as CarbonIcon },
-  { id: "packaging", label: "Packaging", icon: Box as CarbonIcon },
-  { id: "illustration", label: "Illustration", icon: Pen as CarbonIcon },
+  { id: "branding", label: "Branding", icon: Layers as CarbonIcon, accent: "#ea580c" },
+  { id: "editorial", label: "Editorial", icon: Book as CarbonIcon, accent: "#be123c" },
+  { id: "digital", label: "Digital", icon: Application as CarbonIcon, accent: "#0284c7" },
+  { id: "packaging", label: "Packaging", icon: Box as CarbonIcon, accent: "#15803d" },
+  { id: "illustration", label: "Illustration", icon: Pen as CarbonIcon, accent: "#7c3aed" },
 ];
 
 export type CaseStudySection = {

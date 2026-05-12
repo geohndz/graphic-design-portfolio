@@ -14,6 +14,9 @@ export type MatTransform = {
 const MIN_SCALE = 0.5;
 const MAX_SCALE = 1.5;
 
+/** Initial zoom below 1 = zoomed out so more of the mat is visible by default. */
+export const DEFAULT_MAT_SCALE = 0.82;
+
 /**
  * Provides shared motion values for the cutting mat's pan + zoom. The mat
  * uses these values directly via `style={{ x, y, scale }}` so animations
@@ -22,13 +25,13 @@ const MAX_SCALE = 1.5;
 export function useMatTransform(initial?: { x?: number; y?: number; scale?: number }): MatTransform {
   const x = useMotionValue(initial?.x ?? 0);
   const y = useMotionValue(initial?.y ?? 0);
-  const scale = useMotionValue(initial?.scale ?? 1);
+  const scale = useMotionValue(initial?.scale ?? DEFAULT_MAT_SCALE);
 
   const reset = useCallback(() => {
     x.set(0);
     y.set(0);
-    scale.set(1);
-  }, [x, y, scale]);
+    scale.set(initial?.scale ?? DEFAULT_MAT_SCALE);
+  }, [x, y, scale, initial?.scale]);
 
   return useMemo(() => ({ x, y, scale, reset }), [x, y, scale, reset]);
 }

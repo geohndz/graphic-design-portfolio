@@ -13,7 +13,8 @@ import { ResumeCard } from "./ResumeCard";
 import { CategoryToolbar } from "./CategoryToolbar";
 import { GalleryStack } from "./GalleryStack";
 import { BookletViewer } from "./BookletViewer";
-import { bio, findCategory, findProject, projects } from "@/lib/projects";
+import { ProjectMark } from "./ProjectMark";
+import { bio, findProject, projects } from "@/lib/projects";
 import { getPosition, useCardLayout } from "@/lib/useCardLayout";
 
 type Props = {
@@ -116,14 +117,13 @@ export function MatShell({ children }: Props) {
                     <div
                       key={`${activeProject.slug}-mobile-gallery-${i}`}
                       className="overflow-hidden rounded-md ring-1 ring-white/15"
-                      style={{ aspectRatio: "16 / 10" }}
                     >
                       <Image
                         src={src}
                         alt={`${activeProject.title} — image ${i + 1}`}
                         width={1200}
                         height={750}
-                        className="h-full w-full object-cover"
+                        className="h-auto w-full object-contain"
                       />
                     </div>
                   ))}
@@ -141,40 +141,20 @@ export function MatShell({ children }: Props) {
         <div className="sticky top-0 z-20 border-b border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur">
           <CategoryToolbar active={activeCategory} onSelect={setActiveCategory} />
         </div>
-        <div className="px-4 py-5">
-          <div className="space-y-4">
+        <div className="px-4 py-8">
+          <div className="flex flex-col items-center gap-12">
             {visibleProjects.map((project) => (
               <Link
                 key={project.slug}
                 href={`/projects/${project.slug}`}
-                className="block rounded-xl bg-white p-4 shadow-[var(--shadow-pill)] ring-1 ring-black/5"
+                prefetch
+                className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-lg"
                 aria-label={`Open case study: ${project.title}`}
+                style={{
+                  transform: `rotate(${project.defaultPosition.rotate}deg)`,
+                }}
               >
-                <div className="flex items-center gap-3">
-                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-zinc-100">
-                    {project.cutout ? (
-                      <Image
-                        src={project.cutout}
-                        alt={project.title}
-                        width={project.cutoutSize.w}
-                        height={project.cutoutSize.h}
-                        className="h-full w-full object-contain p-2"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-xs text-zinc-500">
-                        No image
-                      </div>
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-base font-semibold text-zinc-900">
-                      {project.title}
-                    </p>
-                    <p className="mt-1 text-xs uppercase tracking-wider text-zinc-500">
-                      {findCategory(project.category)?.label ?? "Project"}
-                    </p>
-                  </div>
-                </div>
+                <ProjectMark project={project} />
               </Link>
             ))}
           </div>

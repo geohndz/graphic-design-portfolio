@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Calendar, Tools } from "@carbon/icons-react";
+import { ArrowLeft, Calendar, Tools, User } from "@carbon/icons-react";
 import { bio, findCategory, type Project } from "@/lib/projects";
 
 type Props = {
@@ -27,8 +27,14 @@ export function CaseStudyPanel({ project }: Props) {
           <ArrowLeft size={18} />
         </Link>
         {category ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-zinc-600">
-            <category.icon size={12} />
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-zinc-800"
+            style={{
+              backgroundColor: `color-mix(in srgb, ${category.accent} 14%, white)`,
+              boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${category.accent} 38%, transparent)`,
+            }}
+          >
+            <category.icon size={12} style={{ color: category.accent }} />
             {category.label}
           </span>
         ) : null}
@@ -50,13 +56,18 @@ export function CaseStudyPanel({ project }: Props) {
             </div>
           </div>
           <div className="flex items-start gap-2">
-            <Tools size={14} className="mt-0.5 text-zinc-400" />
+            <User size={14} className="mt-0.5 shrink-0 text-zinc-400" />
             <div>
               <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
                 Role
               </dt>
               <dd className="text-zinc-700">{project.caseStudy.role}</dd>
-              <dt className="mt-2 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+            </div>
+          </div>
+          <div className="flex items-start gap-2">
+            <Tools size={14} className="mt-0.5 shrink-0 text-zinc-400" />
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
                 Tools
               </dt>
               <dd className="text-zinc-700">

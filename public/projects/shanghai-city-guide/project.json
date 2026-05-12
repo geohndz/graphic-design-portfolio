@@ -8,7 +8,7 @@
   "cutoutSize": { "w": 250, "h": 320 },
   "defaultPosition": { "x": 80, "y": 200, "rotate": -5 },
   "caseStudy": {
-    "role": "Editorial Designer",
+    "role": "Creative Director",
     "tools": ["InDesign", "Photoshop"],
     "intro": "A large-format editorial publication exploring Shanghai through history, architecture, culture, festivals, and food. The project combines bilingual typography, structured grid systems, and high-contrast imagery to capture the city’s tension between tradition and rapid modernization.",
     "sections": [

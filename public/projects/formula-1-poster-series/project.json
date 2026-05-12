@@ -1,6 +1,6 @@
 {
   "$schema": "../../../schemas/project.schema.json",
-  "order": 10,
+  "order": 1,
   "title": "Formula 1 Poster Series",
   "year": 2026,
   "category": "branding",

@@ -25,7 +25,7 @@ export function CategoryToolbar({ active, onSelect }: Props) {
         role="toolbar"
         aria-label="Filter projects by category"
       >
-        {categories.map(({ id, label, icon: Icon }) => {
+        {categories.map(({ id, label, icon: Icon, accent }) => {
           const isActive = active === id;
           return (
             <button
@@ -36,10 +36,13 @@ export function CategoryToolbar({ active, onSelect }: Props) {
               onClick={() => onSelect(isActive ? null : id)}
               className={[
                 "group relative grid h-10 w-10 place-items-center rounded-full transition-colors",
-                isActive
-                  ? "bg-zinc-900 text-white"
-                  : "text-zinc-700 hover:bg-zinc-100",
+                isActive ? "text-white shadow-inner" : "hover:bg-zinc-100",
               ].join(" ")}
+              style={
+                isActive
+                  ? { backgroundColor: accent }
+                  : undefined
+              }
             >
               <span
                 aria-hidden
@@ -47,7 +50,12 @@ export function CategoryToolbar({ active, onSelect }: Props) {
               >
                 {label}
               </span>
-              <Icon size={18} aria-hidden />
+              <span
+                className="grid place-items-center"
+                style={{ color: isActive ? "#ffffff" : accent }}
+              >
+                <Icon size={18} aria-hidden />
+              </span>
             </button>
           );
         })}
