@@ -1,6 +1,8 @@
 # Graphic design portfolio — cutting mat
 
-A Next.js portfolio where projects live as draggable pieces on a green cutting mat. Opening a project animates a split layout (~25% case study copy on the left, ~75% mat + gallery on the right).
+Graphic design portfolio as a cutting-mat workspace: draggable project cutouts, pan/zoom, and a split view for case studies.
+
+Live: [graphic-design-portfolio-wine.vercel.app](https://graphic-design-portfolio-wine.vercel.app)
 
 ## Stack
 
